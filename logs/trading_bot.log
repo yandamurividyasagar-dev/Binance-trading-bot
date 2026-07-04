@@ -1,0 +1,435 @@
+2026-07-04 07:59:13 | INFO     | bot.client | BasicBot initialized (testnet=True)
+2026-07-04 07:59:13 | INFO     | bot.orders | Order request summary -> symbol=BTCUSDT side=BUY type=MARKET qty=0.01 price=None stop_price=None
+2026-07-04 07:59:13 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-07-04 07:59:13 | ERROR    | bot.client | Unexpected error placing order: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=BUY&symbol=BTCUSDT&timestamp=1783132153734&type=MARKET&signature=f757eaf8b9b30f2c1d4778ebb8feb2dd2a4c837ef8e0557851f003e787a3e4f8 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=BUY&symbol=BTCUSDT&timestamp=1783132153734&type=MARKET&signature=f757eaf8b9b30f2c1d4778ebb8feb2dd2a4c837ef8e0557851f003e787a3e4f8 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\bot\client.py", line 78, in place_order
+    response = self.client.futures_create_order(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 358, in _request
+    self.response = getattr(self.session, method)(uri, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=BUY&symbol=BTCUSDT&timestamp=1783132153734&type=MARKET&signature=f757eaf8b9b30f2c1d4778ebb8feb2dd2a4c837ef8e0557851f003e787a3e4f8 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+2026-07-04 07:59:13 | ERROR    | bot.orders | Order failed: Unexpected error: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=BUY&symbol=BTCUSDT&timestamp=1783132153734&type=MARKET&signature=f757eaf8b9b30f2c1d4778ebb8feb2dd2a4c837ef8e0557851f003e787a3e4f8 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+2026-07-04 08:01:02 | INFO     | bot.client | BasicBot initialized (testnet=True)
+2026-07-04 08:01:02 | INFO     | bot.orders | Order request summary -> symbol=BTCUSDT side=BUY type=MARKET qty=0.01 price=None stop_price=None
+2026-07-04 08:01:02 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-07-04 08:01:02 | ERROR    | bot.client | Unexpected error placing order: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=BUY&symbol=BTCUSDT&timestamp=1783132262269&type=MARKET&signature=bc9e23ee9220531080f572d8b84303f2c1c7aa54e865e9c1bee1f8584b3b8f45 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=BUY&symbol=BTCUSDT&timestamp=1783132262269&type=MARKET&signature=bc9e23ee9220531080f572d8b84303f2c1c7aa54e865e9c1bee1f8584b3b8f45 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\bot\client.py", line 81, in place_order
+    response = self.client.futures_create_order(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 358, in _request
+    self.response = getattr(self.session, method)(uri, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=BUY&symbol=BTCUSDT&timestamp=1783132262269&type=MARKET&signature=bc9e23ee9220531080f572d8b84303f2c1c7aa54e865e9c1bee1f8584b3b8f45 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+2026-07-04 08:01:02 | ERROR    | bot.orders | Order failed: Unexpected error: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=BUY&symbol=BTCUSDT&timestamp=1783132262269&type=MARKET&signature=bc9e23ee9220531080f572d8b84303f2c1c7aa54e865e9c1bee1f8584b3b8f45 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+2026-07-04 08:01:31 | INFO     | bot.client | BasicBot initialized (testnet=True)
+2026-07-04 08:01:31 | INFO     | bot.orders | Order request summary -> symbol=BTCUSDT side=BUY type=MARKET qty=0.01 price=None stop_price=None
+2026-07-04 08:01:31 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-07-04 08:01:32 | INFO     | bot.client | Order response: {'orderId': 18852179534, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'KUOOqXmBO5flUToYL8Qizf', 'price': '0.00', 'origQty': '0.0100', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1783132295524}
+2026-07-04 08:05:09 | INFO     | bot.client | BasicBot initialized (testnet=True)
+2026-07-04 08:05:09 | INFO     | bot.orders | Order request summary -> symbol=BTCUSDT side=SELL type=LIMIT qty=0.01 price=70000.0 stop_price=None
+2026-07-04 08:05:09 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.01, 'price': 70000.0}
+2026-07-04 08:05:10 | INFO     | bot.client | Order response: {'orderId': 18852822527, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'sCuO4cRp6uGCmxS4midB3I', 'price': '70000.00', 'origQty': '0.0100', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1783132513600}
+2026-07-04 08:06:36 | INFO     | bot.client | BasicBot initialized (testnet=True)
+2026-07-04 08:06:36 | INFO     | bot.orders | Order request summary -> symbol=BTCUSDT side=SELL type=STOP qty=0.01 price=65000.0 stop_price=65500.0
+2026-07-04 08:06:36 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': 0.01, 'price': 65000.0, 'stopPrice': 65500.0}
+2026-07-04 08:06:37 | ERROR    | bot.client | Binance API rejected the order: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\bot\client.py", line 97, in place_order
+    response = self.client.futures_create_order(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-07-04 08:06:37 | ERROR    | bot.orders | Order failed: Binance API error: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-07-04 08:10:54 | INFO     | bot.client | BasicBot initialized (testnet=True)
+2026-07-04 08:10:54 | INFO     | bot.orders | Order request summary -> symbol=BTCUSDT side=SELL type=STOP qty=0.01 price=None stop_price=65500.0
+2026-07-04 08:10:54 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': 0.01, 'stopPrice': 65500.0}
+2026-07-04 08:10:55 | ERROR    | bot.client | Binance API rejected the order: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\bot\client.py", line 97, in place_order
+    response = self.client.futures_create_order(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-07-04 08:10:55 | ERROR    | bot.orders | Order failed: Binance API error: APIError(code=-4120): Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-07-04 08:11:42 | INFO     | bot.client | BasicBot initialized (testnet=True)
+2026-07-04 08:11:42 | INFO     | bot.orders | Order request summary -> symbol=BTCUSDT side=SELL type=STOP qty=0.01 price=None stop_price=65500.0
+2026-07-04 08:11:42 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': 0.01, 'stopPrice': 65500.0}
+2026-07-04 08:11:42 | ERROR    | bot.client | Unexpected error placing order: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783132902788&type=STOP_MARKET&signature=4df3042ac12c2982c345c6ff0189b10993b299786bd91ff1349da9990f53cb42 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783132902788&type=STOP_MARKET&signature=4df3042ac12c2982c345c6ff0189b10993b299786bd91ff1349da9990f53cb42 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\bot\client.py", line 97, in place_order
+    response = self.client.futures_create_order(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 358, in _request
+    self.response = getattr(self.session, method)(uri, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783132902788&type=STOP_MARKET&signature=4df3042ac12c2982c345c6ff0189b10993b299786bd91ff1349da9990f53cb42 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+2026-07-04 08:11:43 | ERROR    | bot.orders | Order failed: Unexpected error: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783132902788&type=STOP_MARKET&signature=4df3042ac12c2982c345c6ff0189b10993b299786bd91ff1349da9990f53cb42 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+2026-07-04 08:14:07 | INFO     | bot.client | BasicBot initialized (testnet=True)
+2026-07-04 08:14:07 | INFO     | bot.orders | Order request summary -> symbol=BTCUSDT side=SELL type=STOP qty=0.01 price=None stop_price=65500.0
+2026-07-04 08:14:07 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': 0.01, 'stopPrice': 65500.0}
+2026-07-04 08:14:07 | ERROR    | bot.client | Unexpected error placing order: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783133047682&type=STOP_MARKET&signature=638dcc3cf55936ab10b7cab3a2402a9b2640e69b226a3582d59d0843f8d81029 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783133047682&type=STOP_MARKET&signature=638dcc3cf55936ab10b7cab3a2402a9b2640e69b226a3582d59d0843f8d81029 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\bot\client.py", line 97, in place_order
+    response = self.client.futures_create_order(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 358, in _request
+    self.response = getattr(self.session, method)(uri, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783133047682&type=STOP_MARKET&signature=638dcc3cf55936ab10b7cab3a2402a9b2640e69b226a3582d59d0843f8d81029 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+2026-07-04 08:14:07 | ERROR    | bot.orders | Order failed: Unexpected error: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783133047682&type=STOP_MARKET&signature=638dcc3cf55936ab10b7cab3a2402a9b2640e69b226a3582d59d0843f8d81029 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+2026-07-04 08:16:07 | INFO     | bot.client | BasicBot initialized (testnet=True)
+2026-07-04 08:16:07 | INFO     | bot.orders | Order request summary -> symbol=BTCUSDT side=SELL type=STOP qty=0.01 price=None stop_price=65500.0
+2026-07-04 08:16:07 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': 0.01, 'stopPrice': 65500.0}
+2026-07-04 08:16:07 | ERROR    | bot.client | Unexpected error placing order: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783133167387&type=STOP_MARKET&signature=344b167d512577dde536a65b3bbf07860e78f260aa4ff09e5eeade51d265bfe7 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783133167387&type=STOP_MARKET&signature=344b167d512577dde536a65b3bbf07860e78f260aa4ff09e5eeade51d265bfe7 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\bot\client.py", line 97, in place_order
+    response = self.client.futures_create_order(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\binance\client.py", line 358, in _request
+    self.response = getattr(self.session, method)(uri, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vidya Sagar\Downloads\trading_bot\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783133167387&type=STOP_MARKET&signature=344b167d512577dde536a65b3bbf07860e78f260aa4ff09e5eeade51d265bfe7 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
+2026-07-04 08:16:07 | ERROR    | bot.orders | Order failed: Unexpected error: HTTPSConnectionPool(host='testnet.binancefuture.com', port=443): Max retries exceeded with url: /fapi/v1/order?quantity=0.01&side=SELL&stopPrice=65500.0&symbol=BTCUSDT&timestamp=1783133167387&type=STOP_MARKET&signature=344b167d512577dde536a65b3bbf07860e78f260aa4ff09e5eeade51d265bfe7 (Caused by NameResolutionError("HTTPSConnection(host='testnet.binancefuture.com', port=443): Failed to resolve 'testnet.binancefuture.com' ([Errno 11001] getaddrinfo failed)"))
